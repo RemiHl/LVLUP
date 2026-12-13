@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { FiBookOpen, FiSearch, FiCalendar } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import HeroSection from '../home/HeroSection';
 import NewsList from '../../components/news/NewsList';
@@ -30,7 +32,11 @@ const HomePage = () => {
         <HeroSection />
       </div>
 
-      {/* ✅ Nouvelle section Actualité LVLUP */}
+      <nav className="home-shortcuts" aria-label="Explorer LvlUp Eight">
+        <Link className="home-shortcut" to="/lvlup-news"><FiBookOpen /><div><strong>Actualités</strong><span>Les articles de la rédaction</span></div></Link>
+        <Link className="home-shortcut" to="/resume"><FiSearch /><div><strong>Explorer les jeux</strong><span>Retrouvez vos jeux préférés</span></div></Link>
+        <Link className="home-shortcut" to="/releases"><FiCalendar /><div><strong>Prochaines sorties</strong><span>Préparez vos prochaines aventures</span></div></Link>
+      </nav>
       <section className="lvlup-latest-news-section">
         <LvlupLatestNews />
       </section>

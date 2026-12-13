@@ -1,6 +1,6 @@
 import { images } from '../../config/images';
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FiArrowRight } from 'react-icons/fi';
 import '../../style/HeroSection.css';
@@ -42,13 +42,16 @@ const MotionLink = motion.create(Link);
 
 const HeroSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (paused || reducedMotion) return;
     const interval = setInterval(() => {
       setCurrentSlide(prev => (prev + 1) % heroSlides.length);
     }, 6000);
     return () => clearInterval(interval);
-  }, []);
+  }, [paused, reducedMotion]);
 
   const textVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -68,6 +71,7 @@ const HeroSection = () => {
       ></div>
 
       <div className="hero-content">
+        <p className="hero-kicker">LvlUp Eight / Le média gaming</p>
         <motion.h1
           key={`title-${currentSlide}`}
           variants={textVariants}
@@ -105,9 +109,12 @@ const HeroSection = () => {
           <button
             key={index}
             className={`slide-indicator ${index === currentSlide ? 'active' : ''}`}
+            aria-label={`Afficher la diapositive ${index + 1}`}
+            aria-pressed={index === currentSlide}
             onClick={() => setCurrentSlide(index)}
           />
         ))}
+        {!reducedMotion && <button className="hero-pause" onClick={() => setPaused(v => !v)}>{paused ? "Reprendre" : "Pause"}</button>}
       </div>
     </section>
   );

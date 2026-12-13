@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { FiSearch, FiMenu, FiX, FiMoon, FiSun } from 'react-icons/fi';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useSearch } from '../../contexts/SearchContext';
@@ -29,30 +29,30 @@ const Header = ({ isScrolled }) => {
         </Link>
 
         <div className="nav-links">
-          <Link to="/">Accueil</Link>
-          <Link to="/resume">Résumés</Link>
-          <Link to="/lvlup-news">LVLUP News</Link>
-          <Link to="/releases">Sorties à venir</Link>
+          <NavLink to="/" end>Accueil</NavLink>
+          <NavLink to="/resume" end>Résumés</NavLink>
+          <NavLink to="/lvlup-news" end>LVLUP News</NavLink>
+          <NavLink to="/releases" end>Sorties à venir</NavLink>
         </div>
 
         <div className="right-section">
           <form className="search-form" onSubmit={handleSubmit}>
             <input
               type="text"
-              placeholder="Rechercher un article..."
+              aria-label="Rechercher un article" placeholder="Rechercher un article..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
-            <button type="submit" className="search-btn">
+            <button type="submit" className="search-btn" aria-label="Rechercher">
               <FiSearch />
             </button>
           </form>
 
-          <button onClick={toggleTheme} className="icon-btn" aria-label="Toggle theme">
+          <button onClick={toggleTheme} className="icon-btn" aria-label="Changer de thème">
             {theme === 'dark' ? <FiSun /> : <FiMoon />}
           </button>
 
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="menu-btn">
+          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="menu-btn" aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={mobileMenuOpen}>
             {mobileMenuOpen ? <FiX /> : <FiMenu />}
           </button>
         </div>
@@ -77,7 +77,7 @@ const Header = ({ isScrolled }) => {
             <form className="mobile-search-form" onSubmit={handleSubmit}>
               <input
                 type="text"
-                placeholder="Rechercher un article..."
+                aria-label="Rechercher un article" placeholder="Rechercher un article..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />

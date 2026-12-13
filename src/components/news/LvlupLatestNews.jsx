@@ -11,6 +11,7 @@ const LvlupLatestNews = () => {
       try {
         const response = await fetch('/api/articles');
         const data = await response.json();
+        if (!response.ok || !Array.isArray(data)) throw new Error("Réponse articles invalide");
         const latest = data.slice(0, 3);
         setLatestArticles(latest);
       } catch (error) {
@@ -23,7 +24,7 @@ const LvlupLatestNews = () => {
 
   return (
     <section className="latest-lvlup-news">
-      <h2 className="section-title">LVLUP News</h2>
+      <div className="editorial-heading"><h2 className="section-title">LVLUP News</h2><Link to="/lvlup-news">Tous les articles →</Link></div>
       <div className="cards-container">
         {latestArticles.map(article => (
           <LvlupNewsCard key={article._id} article={article} />

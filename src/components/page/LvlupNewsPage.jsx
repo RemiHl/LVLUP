@@ -11,6 +11,7 @@ const LvlupNewsPage = () => {
       try {
         const response = await fetch('/api/articles');
         const data = await response.json();
+        if (!response.ok || !Array.isArray(data)) throw new Error("Réponse articles invalide");
         setArticles(data);
       } catch (error) {
         console.error('Erreur lors de la récupération des articles :', error);
