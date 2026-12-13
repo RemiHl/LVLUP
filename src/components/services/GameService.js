@@ -1,0 +1,41 @@
+const BASE_URL = "/api/rawg";
+
+export const searchGames = async (query) => {
+  const response = await fetch(`${BASE_URL}/games?search=${encodeURIComponent(query)}`);
+  if (!response.ok) throw new Error("Erreur lors de la recherche de jeux.");
+  const data = await response.json();
+  return data.results;
+};
+
+export const getGameDetails = async (id) => {
+  const response = await fetch(`${BASE_URL}/games/${id}`);
+  if (!response.ok) throw new Error("Erreur lors de la récupération des détails.");
+  return await response.json();
+};
+
+export const getGameScreenshots = async (id) => {
+  const response = await fetch(`${BASE_URL}/games/${id}/screenshots`);
+  if (!response.ok) throw new Error("Erreur lors de la récupération des screenshots.");
+  const data = await response.json();
+  return data.results;
+};
+
+export async function getUpcomingGames() {
+  const today = new Date().toISOString().split('T')[0];
+  const nextMonth = new Date();
+  nextMonth.setMonth(nextMonth.getMonth() + 10);
+  const endDate = nextMonth.toISOString().split('T')[0];
+
+  const url = `/api/rawg/games?dates=${today},${endDate}&ordering=released&page_size=20`;
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Erreur API RAWG");
+
+    const data = await response.json();
+    return data.results;
+  } catch (error) {
+    console.error("Erreur lors de la récupération des sorties à venir :", error);
+    return [];
+  }
+}

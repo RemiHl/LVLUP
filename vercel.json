@@ -1,0 +1,27 @@
+{
+  "routes": [
+    {
+      "src": "/news/([a-fA-F0-9]{24})",
+      "dest": "/api/news/$1"
+    },
+    {
+      "src": "/sitemap.xml",
+      "dest": "/api/sitemap"
+    },
+    {
+      "src": "/api/(admin|rawg|articles)(/.*)?",
+      "dest": "https://lvlup-back.onrender.com/api/$1$2"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/api/(.*)",
+      "status": 404
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}
