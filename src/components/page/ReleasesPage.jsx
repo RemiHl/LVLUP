@@ -22,7 +22,11 @@ const ReleasesPage = () => {
 
   return (
     <div className="releases-page">
-      <h1>📅 Les sorties à venir</h1>
+      <header className="editorial-page-heading">
+        <span className="editorial-page-kicker">Calendrier gaming</span>
+        <h1>Les sorties à venir</h1>
+        <p>Découvrez les prochains jeux vidéo et leurs plateformes.</p>
+      </header>
       <div className="releases-grid">
         {games.length === 0 ? (
           <p>Aucune sortie prévue trouvée.</p>
@@ -36,7 +40,7 @@ const ReleasesPage = () => {
               contentSnippet: `Plateformes : ${game.platforms?.map(p => p.platform.name).join(", ") || "Inconnue"}`,
               platform: "rawg"
             };
-            return <NewsCard key={game.id} article={article} />;
+            return <NewsCard key={game.id} article={article} readMoreLabel="Découvrir le jeu" />;
           })
         )}
       </div>

@@ -28,7 +28,7 @@ const LvlupLatestNews = () => {
         <div>
           <span className="home-section-kicker">La rédaction · Contenu original</span>
           <h2 className="section-title" id="home-editorial-title">LVLUP News</h2>
-          <p className="home-section-intro">Retrouvez les articles de notre rédaction, publiés sur LvlUp Eight.</p>
+          <p className="home-section-intro">Retrouvez les articles rédigés par notre rédaction.</p>
         </div>
         <Link to="/lvlup-news">Tous nos articles →</Link>
       </div>

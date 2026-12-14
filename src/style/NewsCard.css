@@ -112,6 +112,7 @@
 .news-card-readmore {
   display: inline-block;
   margin-top: 1rem;
+  margin-left: auto;
   font-weight: 600;
   font-size: 0.875rem;
   color: var(--color-primary-600);

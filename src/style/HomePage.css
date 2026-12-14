@@ -34,7 +34,7 @@
   max-width: 700px;
   margin: 0 auto;
 }
-/* Phase 4.3.1 — Accueil uniquement : surfaces et hiérarchie éditoriale. */
+/* Phase 4.3.1 */
 .home {
   --home-discovery: transparent;
   --home-editorial: #eee9fa;

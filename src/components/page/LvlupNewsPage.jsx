@@ -23,7 +23,11 @@ const LvlupNewsPage = () => {
 
   return (
     <div className="lvlup-news-page">
-      <h1 className="lvlup-news-title">📰 LVLUP News</h1>
+      <header className="editorial-page-heading">
+        <span className="editorial-page-kicker">La rédaction · Contenu original</span>
+        <h1 className="lvlup-news-title">LVLUP News</h1>
+        <p>Retrouvez les articles rédigés par notre rédaction.</p>
+      </header>
       <div className="lvlup-news-list">
         {articles.map(article => (
           <div className="lvlup-news-card" key={article._id}>

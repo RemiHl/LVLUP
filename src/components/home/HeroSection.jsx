@@ -13,16 +13,16 @@ const heroSlides = [
     link: "/lvlup-news"
   },
   {
+    title: "Grand Theft Auto VI est enfin là !",
+    subtitle: "Le jeux Rockstar tant attendu (et Game Of The Year) est enfin sorti !",
+    backgroundImage: "https://images.selectra.info/selectra.info/news/v2/gta-6-boite-sans-disque-telechargement-complet-v2.webp",
+    link: "https://www.rockstargames.com/fr/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available"
+  },
+  {
     title: "La Nintendo Switch 2 est sortie !",
     subtitle: "La nouvelle console de Nintendo est sortie, et avec elle son nouveau jeu phare : Mario Kart World !",
     backgroundImage: "https://images.nordbayern.de/image/contentid/policy:1.14609480:1741881222/Switch_2.jpg?f=16%3A9&h=816&m=FIT&w=1680&$p$f$h$m$w=7d0f03c",
     link: "https://www.nintendo.com/fr-fr/Jeux/Jeux-Nintendo-Switch-2/Mario-Kart-World-2790000.html?srsltid=AfmBOooTvcSPQb-DJvbOtZbWc4au8UVbdeRAhnOBkqHeIuP_nGhP82mK"
-  },
-  {
-    title: "Découvrez les dernières news du jeu vidéo",
-    subtitle: "Restez informé sur les dernières tendances, sorties et événements du monde du jeu vidéo.",
-    backgroundImage: images.news,
-    link: "/search?platform=all"
   },
   {
     title: "Explorer les jeux",

@@ -45,7 +45,7 @@ const HomePage = () => {
         <NewsList />
       </section>
       <div className="home-band home-video">
-        <Trailer videoId="u5rWBgBjDsc" />
+        <Trailer videoId="i06GMloD_qA" />
       </div>
     </motion.div>
   );
