@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { FiSearch, FiMenu, FiX, FiMoon, FiSun } from 'react-icons/fi';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useSearch } from '../../contexts/SearchContext';
@@ -12,6 +12,53 @@ const Header = ({ isScrolled }) => {
   const { theme, toggleTheme } = useTheme();
   const { searchTerm, setSearchTerm } = useSearch();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.key]);
+
+  useLayoutEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const html = document.documentElement;
+    const body = document.body;
+    const scrollY = window.scrollY;
+    const previousBody = body.getAttribute('style');
+    const previousHtml = html.getAttribute('style');
+    html.style.overflow = 'hidden';
+    html.style.scrollBehavior = 'auto';
+    body.style.position = 'fixed';
+    body.style.top = `-${scrollY}px`;
+    body.style.left = '0';
+    body.style.right = '0';
+    body.style.width = '100%';
+    body.style.overflow = 'hidden';
+
+    const desktop = window.matchMedia('(min-width: 1051px)');
+    const handleResize = () => {
+      if (desktop.matches) setMobileMenuOpen(false);
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false);
+    };
+    desktop.addEventListener('change', handleResize);
+    window.addEventListener('keydown', handleKeyDown);
+    handleResize();
+
+    return () => {
+      desktop.removeEventListener('change', handleResize);
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previousBody === null) body.removeAttribute('style');
+      else body.setAttribute('style', previousBody);
+      if (previousHtml === null) html.removeAttribute('style');
+      else html.setAttribute('style', previousHtml);
+      html.style.scrollBehavior = 'auto';
+      window.scrollTo(0, scrollY);
+      if (previousHtml === null) html.removeAttribute('style');
+      else html.setAttribute('style', previousHtml);
+    };
+  }, [mobileMenuOpen]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -24,13 +71,13 @@ const Header = ({ isScrolled }) => {
   return (
     <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
       <nav className="nav">
-        <Link to="/" className="logo">
+        <Link to="/" className="logo" onClick={() => setMobileMenuOpen(false)}>
           <Logo />
         </Link>
 
         <div className="nav-links">
           <NavLink to="/" end>Accueil</NavLink>
-          <NavLink to="/resume" end>Résumés</NavLink>
+          <NavLink to="/resume" end>Explorer les jeux</NavLink>
           <NavLink to="/lvlup-news" end>LVLUP News</NavLink>
           <NavLink to="/releases" end>Sorties à venir</NavLink>
         </div>
@@ -52,7 +99,7 @@ const Header = ({ isScrolled }) => {
             {theme === 'dark' ? <FiSun /> : <FiMoon />}
           </button>
 
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="menu-btn" aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={mobileMenuOpen}>
+          <button onClick={() => setMobileMenuOpen(open => !open)} className="menu-btn" aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={mobileMenuOpen} aria-controls="mobile-navigation">
             {mobileMenuOpen ? <FiX /> : <FiMenu />}
           </button>
         </div>
@@ -61,6 +108,7 @@ const Header = ({ isScrolled }) => {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
+            id="mobile-navigation"
             className="mobile-menu"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -69,7 +117,7 @@ const Header = ({ isScrolled }) => {
           >
             <div className="mobile-links">
               <Link to="/" onClick={() => setMobileMenuOpen(false)}>Accueil</Link>
-              <Link to="/resume" onClick={() => setMobileMenuOpen(false)}>Résumés</Link>
+              <Link to="/resume" onClick={() => setMobileMenuOpen(false)}>Explorer les jeux</Link>
               <Link to="/lvlup-news" onClick={() => setMobileMenuOpen(false)}>LVLUP News</Link>
               <Link to="/releases" onClick={() => setMobileMenuOpen(false)}>Sorties à venir</Link>
             </div>
@@ -81,6 +129,9 @@ const Header = ({ isScrolled }) => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
+              <button type="submit" className="mobile-search-btn" aria-label="Rechercher">
+                <FiSearch />
+              </button>
             </form>
 
           </motion.div>
