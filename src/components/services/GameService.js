@@ -15,16 +15,17 @@ export async function browseGames(params, signal) {
   return data;
 }
 
-export const getGameDetails = async (id) => {
-  const response = await fetch(`${BASE_URL}/games/${id}`);
+export const getGameDetails = async (id, signal) => {
+  const response = await fetch(`${BASE_URL}/games/${id}`, { signal });
   if (!response.ok) throw new Error("Erreur lors de la récupération des détails.");
   return await response.json();
 };
 
-export const getGameScreenshots = async (id) => {
-  const response = await fetch(`${BASE_URL}/games/${id}/screenshots`);
+export const getGameScreenshots = async (id, signal) => {
+  const response = await fetch(`${BASE_URL}/games/${id}/screenshots`, { signal });
   if (!response.ok) throw new Error("Erreur lors de la récupération des screenshots.");
   const data = await response.json();
+  if (!Array.isArray(data.results)) throw new Error("Galerie invalide");
   return data.results;
 };
 
