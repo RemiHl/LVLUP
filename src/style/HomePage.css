@@ -34,3 +34,75 @@
   max-width: 700px;
   margin: 0 auto;
 }
+/* Phase 4.3.1 — Accueil uniquement : surfaces et hiérarchie éditoriale. */
+.home {
+  --home-discovery: transparent;
+  --home-editorial: #eee9fa;
+  --home-press: #e4eff3;
+  --home-video: #e8e9f0;
+  --home-press-accent: #08667b;
+}
+[data-theme="dark"] .home {
+  --home-discovery: transparent;
+  --home-editorial: #211a35;
+  --home-press: #12252d;
+  --home-video: #1d212f;
+  --home-press-accent: #78dce9;
+}
+.home .home-band {
+  padding: clamp(18px, 3vw, 36px);
+  border-radius: 20px;
+  margin: 0 0 clamp(24px, 4vw, 48px);
+  min-width: 0;
+}
+.home .home-discovery { background: var(--home-discovery); margin-top: 30px; }
+.home .home-editorial { background: var(--home-editorial); }
+.home .news-section.home-press { background: var(--home-press); max-width: none; padding: clamp(18px, 3vw, 36px); }
+.home .home-video { background: var(--home-video); margin-bottom: 0; }
+.home .home-section-kicker {
+  display: block;
+  color: var(--accent-text);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.home .home-press .home-section-kicker { color: var(--home-press-accent); }
+.home .home-section-intro { color: var(--text-secondary); font-size: .95rem; max-width: 65ch; }
+.home .home-editorial .editorial-heading { align-items: flex-start; margin-bottom: 24px; }
+.home .home-editorial .section-title, .home .home-press h2 { margin: 0 0 10px; text-align: left; font-size: clamp(1.45rem, 3vw, 2rem); }
+.home .home-editorial .editorial-heading a { padding: 10px 14px; background: var(--bg-secondary); border-radius: 10px; }
+.home .home-editorial .cards-container { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home .home-editorial .lvlup-news-card { min-width: 0; }
+.home .home-editorial .lvlup-news-link { padding: 9px 13px; background: var(--home-editorial); border-radius: 8px; }
+.home .home-press .news-list-header { margin-bottom: 24px; text-align: left; }
+.home .home-press .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.home .home-press .news-card { display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr); align-items: start; padding: 12px; gap: 12px; height: auto; min-width: 0; border-radius: 12px; }
+.home .home-press .news-card-image-container { padding: 0; aspect-ratio: 4 / 3; border-radius: 8px; }
+.home .home-press .news-card-content { padding: 0; min-width: 0; grid-column: 2; }
+.home .home-press .news-card-content:first-child { grid-column: 1 / -1; }
+.home .home-press .news-card-title { font-size: 1rem; margin-bottom: 8px; overflow-wrap: anywhere; }
+.home .home-press .news-card-excerpt { font-size: .82rem; margin-bottom: 10px; overflow-wrap: anywhere; }
+.home .home-press .news-card-meta { gap: 6px 12px; overflow-wrap: anywhere; }
+.home .home-press .news-card-readmore { color: var(--home-press-accent); margin-top: 10px; }
+.home .home-press .news-card:hover { border-color: var(--home-press-accent); }
+.home .home-press .load-more-btn { background: #08667b; }
+.home .home-press .load-more-btn:hover { background: #075467; }
+.home .home-video .trailer-section { padding: 0; }
+.home .home-video .trailer-title { text-align: left; margin-bottom: 20px; }
+.home .home-video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
+@media (max-width: 1000px) {
+  .home .home-editorial .cards-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home .home-press .news-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .home .home-band, .home .news-section.home-press { padding: 16px; border-radius: 16px; }
+  .home .home-editorial .cards-container { grid-template-columns: minmax(0, 1fr); }
+  .home .home-press .news-card { grid-template-columns: minmax(0, 28%) minmax(0, 1fr); gap: 10px; }
+}
+@media (max-width: 360px) {
+  .home .home-press .news-card { grid-template-columns: minmax(0, 1fr); }
+  .home .home-press .news-card-content { grid-column: 1; }
+  .home .home-press .news-card-image-container { aspect-ratio: 16 / 9; }
+}

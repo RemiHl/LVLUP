@@ -32,20 +32,21 @@ const HomePage = () => {
         <HeroSection />
       </div>
 
-      <nav className="home-shortcuts" aria-label="Explorer LvlUp Eight">
+      <nav className="home-shortcuts home-band home-discovery" aria-label="Explorer LvlUp Eight">
         <Link className="home-shortcut" to="/lvlup-news"><FiBookOpen /><div><strong>Actualités</strong><span>Les articles de la rédaction</span></div></Link>
         <Link className="home-shortcut" to="/resume"><FiSearch /><div><strong>Explorer les jeux</strong><span>Retrouvez vos jeux préférés</span></div></Link>
         <Link className="home-shortcut" to="/releases"><FiCalendar /><div><strong>Prochaines sorties</strong><span>Préparez vos prochaines aventures</span></div></Link>
       </nav>
-      <section className="lvlup-latest-news-section">
+      <div className="lvlup-latest-news-section home-band home-editorial">
         <LvlupLatestNews />
-      </section>
+      </div>
 
-      {/* 📰 News JV.com + trailer */}
-      <section className="news-section">
+      <section className="news-section home-band home-press" aria-labelledby="home-press-title">
         <NewsList />
-        <Trailer videoId="u5rWBgBjDsc" />
       </section>
+      <div className="home-band home-video">
+        <Trailer videoId="u5rWBgBjDsc" />
+      </div>
     </motion.div>
   );
 };

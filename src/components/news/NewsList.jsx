@@ -29,7 +29,9 @@ const NewsList = () => {
   return (
     <div className="news-list-container">
       <div className="news-list-header">
-        <h2>Dernières Actualités JeuxVideo.com</h2>
+        <span className="home-section-kicker">Revue de presse · Source externe</span>
+        <h2 id="home-press-title">Dernières actualités Jeuxvideo.com</h2>
+        <p className="home-section-intro">Le fil d’actualité de Jeuxvideo.com. Les articles s’ouvrent sur le site source.</p>
       </div>
 
       {loading ? (
@@ -38,7 +40,7 @@ const NewsList = () => {
         <>
           <div className="news-grid">
             {news.slice(0, visibleCount).map((article) => (
-              <NewsCard key={article.id} article={article} />
+              <NewsCard key={article.id} article={article} readMoreLabel="Lire sur Jeuxvideo.com ↗" />
             ))}
           </div>
           {visibleCount < news.length && (

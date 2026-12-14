@@ -37,7 +37,7 @@ export default function GameList() {
     setParams(next);
   }
   return <section className="game-list-container catalog">
-    <h1>Explorer les jeux</h1><p className="catalog-intro">Découvrez votre prochain jeu vidéo.</p>
+    <h1>🔎 Explorer les jeux</h1><p className="catalog-intro">Découvrez votre prochain jeu vidéo.</p>
     <form className="catalog-search" onSubmit={e=>{e.preventDefault();update('search',draft.trim());}}>
       <input type="text" maxLength={200} value={draft} onChange={e=>setDraft(e.target.value)} aria-label="Nom du jeu" placeholder="Rechercher un jeu…" />
       <button type="submit">Rechercher</button>

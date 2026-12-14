@@ -1,7 +1,7 @@
 import { FiCalendar, FiUser } from 'react-icons/fi';
 import '../../style/NewsCard.css';
 
-const NewsCard = ({ article }) => {
+const NewsCard = ({ article, readMoreLabel = "Lire l’article complet" }) => {
   return (
     <div className="news-card">
       {article.image && (
@@ -37,7 +37,7 @@ const NewsCard = ({ article }) => {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Lire l'article complet
+          {readMoreLabel}
         </a>
       </div>
     </div>
