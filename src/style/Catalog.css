@@ -1,0 +1,21 @@
+.catalog h1 {font-size:clamp(1.8rem,4vw,2.7rem);margin:0;color:var(--text-primary)}
+.catalog-intro {color:var(--text-secondary);margin:8px 0 24px}
+.catalog .catalog-search {margin-bottom:16px;flex-wrap:wrap}
+.catalog-filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;align-items:end;margin-bottom:24px}
+.catalog-filters label {display:grid;gap:6px;font-size:.85rem;color:var(--text-secondary)}
+.catalog select,.catalog button,.catalog input {font:inherit;border:1px solid var(--border-color);border-radius:8px;padding:10px;background:var(--bg-secondary);color:var(--text-primary);min-width:0}
+.catalog button {cursor:pointer}.catalog button:disabled {opacity:.45;cursor:default}
+.catalog .game-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));align-items:stretch}
+.catalog .game-card {max-width:none;min-width:0;display:flex;flex-direction:column}
+.catalog-card-body {padding:14px;display:flex;flex-direction:column;gap:8px;flex:1;overflow-wrap:anywhere}
+.catalog .game-card h3 {padding:0;margin:0;font-size:1.05rem}
+.catalog-card-body p {margin:0;font-size:.82rem;color:var(--text-secondary)}
+.catalog-meta {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:.75rem;color:var(--text-secondary)}
+.catalog-score {padding:4px 7px;border-radius:6px;font-weight:700;color:#fff;background:#475569}
+.catalog-score.good {background:#166534}.catalog-score.average {background:#854d0e}.catalog-score.bad {background:#991b1b}
+.catalog-platforms {border-top:1px solid var(--border-color);padding-top:8px}
+.catalog-link {margin-top:auto;padding-top:8px;color:var(--accent-text);font-size:.85rem;font-weight:600}
+.catalog-pagination {display:flex;justify-content:center;align-items:center;gap:12px;margin:24px 0}
+.catalog-skeleton {min-height:290px;width:100%;border-radius:16px;background:var(--bg-tertiary);animation:catalog-pulse 1.4s ease-in-out infinite alternate}
+@keyframes catalog-pulse {to {opacity:.45}}
+@media(prefers-reduced-motion:reduce){.catalog-skeleton{animation:none}}

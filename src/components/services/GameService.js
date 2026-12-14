@@ -7,6 +7,14 @@ export const searchGames = async (query) => {
   return data.results;
 };
 
+export async function browseGames(params, signal) {
+  const response = await fetch(`${BASE_URL}/games?${params}`, { signal });
+  if (!response.ok) throw new Error("Catalogue indisponible");
+  const data = await response.json();
+  if (!Array.isArray(data.results)) throw new Error("Réponse invalide");
+  return data;
+}
+
 export const getGameDetails = async (id) => {
   const response = await fetch(`${BASE_URL}/games/${id}`);
   if (!response.ok) throw new Error("Erreur lors de la récupération des détails.");

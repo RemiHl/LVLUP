@@ -25,7 +25,7 @@ const heroSlides = [
     link: "/search?platform=all"
   },
   {
-    title: "Un Résumé ?",
+    title: "Explorer les jeux",
     subtitle: "Recherchez toutes les informations à propos de vos jeux préférés !",
     backgroundImage: images.summary,
     link: "/resume"

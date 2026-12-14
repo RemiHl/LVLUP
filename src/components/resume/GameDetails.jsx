@@ -1,5 +1,5 @@
 import SafeHtml from '../layout/SafeHtml';
-import { useParams } from "react-router-dom";
+import { useParams, useLocation, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getGameDetails, getGameScreenshots } from "../services/GameService";
 import Lightbox from "yet-another-react-lightbox";
@@ -8,6 +8,7 @@ import "../../style/GameDetails.css";
 
 const GameDetails = () => {
   const { id } = useParams();
+  const { state } = useLocation();
   const [game, setGame] = useState(null);
   const [screenshots, setScreenshots] = useState([]);
   const [open, setOpen] = useState(false);
@@ -37,6 +38,7 @@ const GameDetails = () => {
 
   return (
     <div className="game-details">
+      <Link to={`/resume${state?.catalogSearch ? `?${state.catalogSearch}` : ""}`}>← Retour à Explorer les jeux</Link>
       <h1>{game.name}</h1>
       <img src={game.background_image} alt={game.name} className="main-image" />
       <div><SafeHtml html={game.description} /></div>

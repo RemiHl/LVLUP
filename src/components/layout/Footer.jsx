@@ -33,7 +33,7 @@ const Footer = () => {
           <h3>Navigation</h3>
           <ul>
             <li><Link to="/">Accueil</Link></li>
-            <li><Link to="/resume">Résumés</Link></li>
+            <li><Link to="/resume">Explorer les jeux</Link></li>
             <li><Link to="/lvlup-news">LVLUP News</Link></li>
             <li><Link to="/releases">Sorties à venir</Link></li>
           </ul>
