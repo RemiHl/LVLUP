@@ -10,6 +10,10 @@ const AdminPage = () => {
   const [error,setError]=useState('');
   useEffect(()=>{fetch('/api/admin/session',{cache:'no-store'}).then(r=>{if(r.ok)setAuthorized(true);else navigate('/admin-login');}).catch(()=>navigate('/admin-login'));},[navigate]);
 
+  const [editingId, setEditingId] = useState(null);
+  const [editorVersion, setEditorVersion] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [success, setSuccess] = useState('');
   const [articles, setArticles] = useState([]);
   const [formData, setFormData] = useState({
     title: '',
@@ -24,6 +28,7 @@ const AdminPage = () => {
     try {
       const res = await fetch('/api/articles');
       const data = await res.json();
+      if (!res.ok || !Array.isArray(data)) throw new Error("Impossible de charger les articles");
       setArticles(data);
     } catch (err) {
       console.error('Erreur lors de la récupération :', err);
@@ -39,11 +44,25 @@ const AdminPage = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
+  const resetForm = () => {
+    setEditingId(null);
+    setFormData({ title: '', content: '', imageUrl: '', redirectUrl: '' });
+    setEditorVersion(v => v + 1);
+  };
+  const handleEdit = (article) => {
+    setError(''); setSuccess('');
+    setEditingId(article._id);
+    setFormData({ title: article.title || '', content: article.content || '', imageUrl: article.imageUrl || '', redirectUrl: article.redirectUrl || '' });
+    setEditorVersion(v => v + 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (busy) return;
+    setBusy(true); setError(''); setSuccess('');
     try {
-      const res = await fetch('/api/articles', {
-        method: 'POST',
+      const res = await fetch(editingId ? `/api/articles/${editingId}` : '/api/articles', {
+        method: editingId ? 'PUT' : 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
@@ -52,19 +71,22 @@ const AdminPage = () => {
 
       if (res.status === 401) { navigate('/admin-login'); return; }
       if (!res.ok) {
-        throw new Error('Échec de la création de l’article');
+        throw new Error((await res.json().catch(() => ({}))).message || 'Échec de l’enregistrement');
       }
 
       const newArticle = await res.json();
-      setArticles(prev => [newArticle, ...prev]);
-      setFormData({ title: '', content: '', imageUrl: '', redirectUrl: '' });
+      setArticles(prev => editingId ? prev.map(a => a._id === editingId ? newArticle : a) : [newArticle, ...prev]);
+      setSuccess(editingId ? 'Article modifié.' : 'Article publié.');
+      resetForm();
     } catch (err) {
       setError(err.message);
-    }
+    } finally { setBusy(false); }
   };
 
   const handleDelete = async (id) => {
+    if (busy) return;
     if (!window.confirm("Confirmer la suppression de cet article ?")) return;
+    setBusy(true); setError(''); setSuccess('');
     try {
       const res = await fetch(`/api/articles/${id}`, {
         method: 'DELETE',
@@ -78,9 +100,11 @@ const AdminPage = () => {
       }
 
       setArticles(prev => prev.filter(article => article._id !== id));
+      if (editingId === id) resetForm();
+      setSuccess("Article supprimé.");
     } catch (err) {
       setError(err.message);
-    }
+    } finally { setBusy(false); }
   };
 
   const handleLogout = async () => {
@@ -92,11 +116,15 @@ const AdminPage = () => {
     <div className="admin-page">
       <h1>🔧 Administration LVLUP</h1>
       {error && <p role="alert">{error}</p>}
+      {success && <p role="status">{success}</p>}
       <button className="logout-btn" onClick={handleLogout}>🚪 Se déconnecter</button>
 
       <form className="article-form" onSubmit={handleSubmit}>
+        <h2>{editingId ? "Modifier l’article" : "Créer un article"}</h2>
+        <fieldset disabled={busy} className="article-fields">
         <input type="text" name="title" placeholder="Titre" value={formData.title} onChange={handleChange} required />
         <RichTextEditor
+          key={editorVersion}
           content={formData.content}
           onChange={(html) =>
             setFormData((prev) => ({ ...prev, content: html }))
@@ -104,7 +132,9 @@ const AdminPage = () => {
         />
         <input type="text" name="imageUrl" placeholder="URL de l'image" value={formData.imageUrl} onChange={handleChange} />
         <input type="text" name="redirectUrl" placeholder="Lien de redirection" value={formData.redirectUrl} onChange={handleChange} />
-        <button type="submit">Créer l'article</button>
+        <div className="article-actions"><button type="submit">{busy ? "Enregistrement…" : editingId ? "Enregistrer les modifications" : "Créer l’article"}</button>
+        {editingId && <button type="button" onClick={resetForm}>Annuler</button>}</div>
+        </fieldset>
       </form>
 
       <h2>Articles existants</h2>
@@ -116,7 +146,10 @@ const AdminPage = () => {
                 <div>
                   <strong>{article.title}</strong> – {article.content.slice(0, 50)}...
                 </div>
-                <button className="delete-btn" onClick={() => handleDelete(article._id)}>🗑️ Supprimer</button>
+                <div className="article-actions">
+                <button className="edit-btn" disabled={busy} onClick={() => handleEdit(article)}>Modifier</button>
+                <button className="delete-btn" disabled={busy} onClick={() => handleDelete(article._id)}>🗑️ Supprimer</button>
+                </div>
               </div>
             </li>
           )

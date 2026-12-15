@@ -1,0 +1,11 @@
+.article-publication-date {
+  display: block;
+  align-self: stretch;
+  text-align: right;
+  font-size: .75rem;
+  color: var(--text-secondary, inherit);
+  margin-top: 8px;
+  line-height: 1.4;
+}
+.lvlup-news-page .article-publication-date { margin: 0 20px 12px; }
+.news-article-page > .article-publication-date { margin: 16px 0; }

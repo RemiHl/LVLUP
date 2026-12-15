@@ -62,3 +62,86 @@
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 10px;
 }
+/* Phase 4.3.4 : structure commune aux suggestions internes et externes. */
+.news-article-page .read-more-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.read-more-cards .related-article-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--bg-secondary);
+  white-space: normal;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.read-more-cards .related-article-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.news-article-page .related-article-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 0;
+}
+
+.related-article-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.related-article-body .related-article-title {
+  font-size: 1.15rem;
+  line-height: 1.35;
+  min-height: 4.05em;
+  margin: 0 0 10px;
+  text-align: left;
+}
+
+.related-article-body .related-article-excerpt {
+  font-size: .9rem;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+.related-article-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.related-article-footer .related-article-link {
+  align-self: flex-start;
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+.related-article-link:hover, .related-article-link:focus-visible {
+  text-decoration: underline;
+}
+
+.related-article-date {
+  min-height: 1.1rem;
+}
+
+.related-article-date .article-publication-date {
+  margin: 0;
+}

@@ -1,7 +1,8 @@
+import ArticleDate from "../news/ArticleDate";
 import SafeHtml from '../layout/SafeHtml';
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import LvlupNewsCard from '../news/LvlupNewsCard';
+import RelatedArticleCard from '../news/RelatedArticleCard';
 import { fetchNews } from '../services/NewsService';
 import '../../style/NewsArticlePage.css';
 
@@ -65,35 +66,17 @@ const NewsArticlePage = () => {
         </a>
       )}
 
+      <ArticleDate value={article.createdAt} />
       {/* Section à lire aussi */}
       <div className="read-more-section">
         <h2>À lire aussi</h2>
 
         <div className="read-more-cards">
-          {/* Articles internes LVLUP */}
           {otherArticles.map(a => (
-            <LvlupNewsCard key={a._id} article={a} small />
+            <RelatedArticleCard key={`internal-${a._id}`} article={a} />
           ))}
-
-          {/* Articles externes Jeuxvideo.com */}
           {externalArticles.map(a => (
-            <div className="lvlup-news-card small" key={a.id}>
-              {a.image && (
-                <img src={a.image} alt={a.title} className="lvlup-news-image" />
-              )}
-              <div className="lvlup-news-content">
-                <h3 className="lvlup-news-title">{a.title}</h3>
-                <p className="lvlup-news-snippet">{a.contentSnippet}</p>
-                <a
-                  href={a.link}
-                  className="lvlup-news-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Lire sur jeuxvideo.com
-                </a>
-              </div>
-            </div>
+            <RelatedArticleCard key={`external-${a.id}`} article={a} external />
           ))}
         </div>
       </div>
