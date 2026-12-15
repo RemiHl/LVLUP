@@ -64,6 +64,7 @@ export default async function handler(req, res) {
 
     if (!shellResponse.ok) throw new Error(`Impossible de charger le document principal (${shellResponse.status})`);
     if (articleResponse.status === 404) {
+      res.setHeader('Cache-Control', 'no-store');
       res.status(404).send('Article introuvable');
       return;
     }
@@ -121,7 +122,7 @@ export default async function handler(req, res) {
     html = html.replace('<div id="root"></div>', `<div id="root">${prerenderedArticle}</div>`);
 
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
+    res.setHeader('Cache-Control', article.type === 'weekly' ? 'no-store' : 'public, s-maxage=300, stale-while-revalidate=3600');
     res.status(200).send(html);
   } catch (error) {
     console.error('[LVLUP prerender article]', error);

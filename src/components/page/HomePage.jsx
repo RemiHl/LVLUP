@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import HeroSection from '../home/HeroSection';
 import NewsList from '../../components/news/NewsList';
 import LvlupLatestNews from '../../components/news/LvlupLatestNews';
+import WeeklySummary from '../news/WeeklySummary';
 import Trailer from '../../components/layout/Trailer';
 import '../../style/HomePage.css';
 
@@ -40,6 +41,8 @@ const HomePage = () => {
       <div className="lvlup-latest-news-section home-band home-editorial">
         <LvlupLatestNews />
       </div>
+
+      <WeeklySummary />
 
       <section className="news-section home-band home-press" aria-labelledby="home-press-title">
         <NewsList />
