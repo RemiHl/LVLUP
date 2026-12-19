@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import rss from './api/rss.js'
 import sitemap from './api/sitemap.js'
+import { staticSeo } from './scripts/staticSeo.js'
 
 function localApi() {
   function configure(server) {
@@ -24,6 +25,6 @@ function localApi() {
 export default defineConfig({
   server: { proxy: { '^/api/(admin|rawg|articles)(/|$)': {target:'http://localhost:5000',changeOrigin:true} } },
   preview: { proxy: { '^/api/(admin|rawg|articles)(/|$)': {target:'http://localhost:5000',changeOrigin:true} } },
-  plugins: [react(), localApi()],
+  plugins: [react(), localApi(), staticSeo()],
   build: { minify: 'esbuild' },
 })

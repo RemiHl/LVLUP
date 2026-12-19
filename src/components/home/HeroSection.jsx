@@ -16,7 +16,7 @@ const heroSlides = [
     title: "Grand Theft Auto VI est enfin là !",
     subtitle: "Le jeux Rockstar tant attendu (et Game Of The Year) est enfin sorti !",
     backgroundImage: "https://images.selectra.info/selectra.info/news/v2/gta-6-boite-sans-disque-telechargement-complet-v2.webp",
-    link: "https://www.rockstargames.com/fr/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available"
+    link: "https://lvlup-eight.vercel.app/news/6b211c44a7b4d24220dd6975"
   },
   {
     title: "La Nintendo Switch 2 est sortie !",

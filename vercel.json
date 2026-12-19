@@ -20,6 +20,10 @@
       "status": 404
     },
     {
+      "src": "/(lvlup-news|resume|releases|about|contact|faq|privacy-policy|terms)/?",
+      "dest": "/seo-pages/$1.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/index.html"
     }

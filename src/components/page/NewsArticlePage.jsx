@@ -1,3 +1,5 @@
+import { articleSeo } from '../../seo/pages';
+import { applySeo } from '../../seo/metadata';
 import { formatWeek } from '../news/WeeklySummary';
 import ArticleDate from "../news/ArticleDate";
 import SafeHtml from '../layout/SafeHtml';
@@ -23,7 +25,12 @@ const NewsArticlePage = () => {
         const res = await fetch(`/api/articles/${id}`);
         if (!res.ok) throw new Error("Article indisponible");
         const data = await res.json();
-        if (active) setArticle(data);
+        if (active) {
+          setArticle(data);
+          const doc = new DOMParser().parseFromString(data.content || '', 'text/html');
+          doc.querySelectorAll('script,style,iframe,object,svg,math,template').forEach(n=>n.remove());
+          applySeo(articleSeo(`/news/${id}`, data, (doc.body.textContent || '').replace(/\s+/g,' ').trim()));
+        }
       } catch (err) {
         if (active) setFailed(true);
         console.error("Erreur chargement article :", err);

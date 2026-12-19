@@ -19,6 +19,7 @@ import NewsArticlePage from './components/page/NewsArticlePage';
 import AdminLoginGuard from './components/layout/AdminLoginGuard';
 import PrivacyPolicyPage from './components/page/PrivacyPolicyPage';
 import TermsOfServicePage from './components/page/TermsOfServicePage';
+import RouteSeo from './seo/RouteSeo';
 import ScrollToTop from './components/layout/ScrollToTop';
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
         <SearchProvider>
           <BrowserRouter>
             <ScrollToTop />
+            <RouteSeo />
             <Routes>
               <Route path="/" element={<Layout />}>
                 <Route index element={<HomePage />} />
