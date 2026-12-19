@@ -22,7 +22,7 @@ test('Vercel routing preserves valid pages and uses 404 fallback',()=>{
  const match=path=>routes.find(r=>r.src&&new RegExp('^'+r.src+'$').test(path));
  for(const path of ['/admin','/admin-login','/search','/ADMIN/']) assert.equal(match(path).headers['X-Robots-Tag'],'noindex, follow');
  assert.equal(match('/resume/123').dest,'/index.html');
- assert.equal(match('/news/0123456789abcdef01234567/').dest,'/api/news/$1');
+ assert.equal(match('/news/0123456789abcdef01234567/').dest,'/api/news?id=$1');
  assert.equal(match('/resume').dest,'/seo-pages/$1.html');
  assert.equal(match('/inconnue').status,404);
  assert.equal(match('/news/invalide').status,404);

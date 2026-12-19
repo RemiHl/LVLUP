@@ -2,7 +2,7 @@
   "routes": [
     {
       "src": "/news/([a-fA-F0-9]{24})/?",
-      "dest": "/api/news/$1"
+      "dest": "/api/news?id=$1"
     },
     {
       "src": "/sitemap.xml",
