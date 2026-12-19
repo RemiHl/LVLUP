@@ -21,3 +21,7 @@ export function pageSeo(path) {
 export function articleSeo(path, article, plainText) {
   return { title: `${article.title || 'Article gaming'} | LVLUP`, description: (plainText || `Retrouvez cet article gaming sur LVLUP : ${article.title || ''}`).slice(0,160), canonical: SITE_ORIGIN + normalizePath(path), type: 'article', image: article.imageUrl || '' };
 }
+
+export function isPrivatePath(path) {
+  return ['/admin', '/admin-login', '/search'].includes(normalizePath(path).toLowerCase());
+}

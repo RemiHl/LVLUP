@@ -1,5 +1,5 @@
 const API_URL = 'https://lvlup-back.onrender.com/api/articles';
-const SITE_ORIGIN = 'https://lvlup-eight.vercel.app';
+import { SITE_ORIGIN, staticPaths } from '../src/seo/pages.js';
 
 
 export default async function handler(_req, res) {
@@ -8,6 +8,7 @@ export default async function handler(_req, res) {
     if (!response.ok) throw new Error(`API articles indisponible (${response.status})`);
     const articles = await response.json();
 
+    if (!Array.isArray(articles)) throw new Error('Réponse articles invalide');
     const staticRoutes = [
       { path: '/', changefreq: 'weekly', priority: '1.0' },
       { path: '/lvlup-news', changefreq: 'weekly', priority: '0.8' },
@@ -18,22 +19,26 @@ export default async function handler(_req, res) {
       { path: '/resume', changefreq: 'weekly', priority: '0.6' }
     ];
 
-    const urls = staticRoutes.map((route) => `
+    const urls = staticRoutes.filter(route => staticPaths.includes(route.path)).map((route) => `
       <url>
         <loc>${SITE_ORIGIN}${route.path}</loc>
         <changefreq>${route.changefreq}</changefreq>
         <priority>${route.priority}</priority>
       </url>`);
 
+    const seen = new Set();
     for (const article of articles) {
-      if (!article?._id) continue;
+      if (typeof article?._id !== 'string' || !/^[a-f0-9]{24}$/i.test(article._id) || (article.type && article.type !== 'news')) continue;
+      const id = article._id.toLowerCase();
+      if (seen.has(id)) continue;
+      seen.add(id);
       const lastmodValue = article.updatedAt || article.createdAt;
       const lastmod = lastmodValue && !Number.isNaN(Date.parse(lastmodValue))
         ? `<lastmod>${new Date(lastmodValue).toISOString()}</lastmod>`
         : '';
       urls.push(`
       <url>
-        <loc>${SITE_ORIGIN}/news/${encodeURIComponent(article._id)}</loc>
+        <loc>${SITE_ORIGIN}/news/${encodeURIComponent(id)}</loc>
         ${lastmod}
         <changefreq>yearly</changefreq>
         <priority>0.7</priority>

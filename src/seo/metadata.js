@@ -1,5 +1,5 @@
 export function metaEntries(seo) {
-  return [ ['name','description',seo.description], ['property','og:type',seo.type], ['property','og:title',seo.title], ['property','og:description',seo.description], ['property','og:url',seo.canonical], ['name','twitter:card',seo.image ? 'summary_large_image' : 'summary'], ['name','twitter:title',seo.title], ['name','twitter:description',seo.description], ['property','og:image',seo.image], ['name','twitter:image',seo.image] ];
+  return [ ['name','robots',seo.robots || 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'], ['name','description',seo.description], ['property','og:type',seo.type], ['property','og:title',seo.title], ['property','og:description',seo.description], ['property','og:url',seo.canonical], ['name','twitter:card',seo.image ? 'summary_large_image' : 'summary'], ['name','twitter:title',seo.title], ['name','twitter:description',seo.description], ['property','og:image',seo.image], ['name','twitter:image',seo.image] ];
 }
 export function applySeo(seo, doc = document) {
   doc.title = seo.title;

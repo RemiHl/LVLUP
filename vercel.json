@@ -1,7 +1,7 @@
 {
   "routes": [
     {
-      "src": "/news/([a-fA-F0-9]{24})",
+      "src": "/news/([a-fA-F0-9]{24})/?",
       "dest": "/api/news/$1"
     },
     {
@@ -24,8 +24,94 @@
       "dest": "/seo-pages/$1.html"
     },
     {
-      "src": "/(.*)",
+      "src": "/[aA][dD][mM][iI][nN]/?",
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "dest": "/seo-private/admin.html"
+    },
+    {
+      "src": "/[aA][dD][mM][iI][nN]-[lL][oO][gG][iI][nN]/?",
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "dest": "/seo-private/admin-login.html"
+    },
+    {
+      "src": "/[sS][eE][aA][rR][cC][hH]/?",
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "dest": "/seo-private/search.html"
+    },
+    {
+      "src": "/([rR][eE][sS][uU][mM][eE])/[^/]+/?",
       "dest": "/index.html"
+    },
+    {
+      "src": "/",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/[lL][vV][lL][uU][pP]-[nN][eE][wW][sS]/?",
+      "status": 308,
+      "headers": {
+        "Location": "/lvlup-news"
+      }
+    },
+    {
+      "src": "/[rR][eE][sS][uU][mM][eE]/?",
+      "status": 308,
+      "headers": {
+        "Location": "/resume"
+      }
+    },
+    {
+      "src": "/[rR][eE][lL][eE][aA][sS][eE][sS]/?",
+      "status": 308,
+      "headers": {
+        "Location": "/releases"
+      }
+    },
+    {
+      "src": "/[aA][bB][oO][uU][tT]/?",
+      "status": 308,
+      "headers": {
+        "Location": "/about"
+      }
+    },
+    {
+      "src": "/[cC][oO][nN][tT][aA][cC][tT]/?",
+      "status": 308,
+      "headers": {
+        "Location": "/contact"
+      }
+    },
+    {
+      "src": "/[fF][aA][qQ]/?",
+      "status": 308,
+      "headers": {
+        "Location": "/faq"
+      }
+    },
+    {
+      "src": "/[pP][rR][iI][vV][aA][cC][yY]-[pP][oO][lL][iI][cC][yY]/?",
+      "status": 308,
+      "headers": {
+        "Location": "/privacy-policy"
+      }
+    },
+    {
+      "src": "/[tT][eE][rR][mM][sS]/?",
+      "status": 308,
+      "headers": {
+        "Location": "/terms"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "status": 404,
+      "dest": "/404.html"
     }
   ]
 }

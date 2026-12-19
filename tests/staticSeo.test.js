@@ -19,8 +19,9 @@ test('all public static pages have unique metadata and one canonical',()=>{
 test('build hook emits eight static pages with compiled asset references intact',()=>{
   const emitted=[]; const compiled=shell.replace('/src/main.jsx','/assets/main-test.js');
   staticSeo().generateBundle.handler.call({emitFile:f=>emitted.push(f)}, {}, {'index.html':{type:'asset',source:compiled}});
-  assert.equal(emitted.length,8);
-  for(const file of emitted){assert.ok(file.source.includes('/assets/main-test.js'));assert.ok(file.source.includes(pageSeo(file.fileName.replace('seo-pages','').replace('.html','')).canonical));}
+  assert.equal(emitted.filter(f=>f.fileName.startsWith('seo-pages/')).length,8);
+  assert.equal(emitted.filter(f=>f.fileName.startsWith('seo-private/')).length,3);
+  for(const file of emitted.filter(f=>f.fileName.startsWith('seo-pages/'))){assert.ok(file.source.includes('/assets/main-test.js'));assert.ok(file.source.includes(pageSeo(file.fileName.replace('seo-pages','').replace('.html','')).canonical));}
 });
 test('dev metadata uses requested path and ignores query string',()=>{
   const html=staticSeo().transformIndexHtml(shell,{originalUrl:'/resume?search=test'});
